@@ -42,3 +42,10 @@ park-ticket-system/
 │
 ├── pom.xml              # Maven dependencies and configuration
 └── README.md            # Project documentation
+
+👨‍💻 Author
+S Yuvasri Sampath kumar
+
+MCA Student & Java Developer
+
+GitHub: @syuvasri717sambath
