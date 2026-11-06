@@ -44,7 +44,7 @@ park-ticket-system/
 └── README.md            # Project documentation
 
 👨‍💻 Author
-S Yuvasri Sampath kumar
+S Yuvasri
 
 MCA Student & Java Developer
 
