@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Search Ticket - PTMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-dark text-white">
+    <div class="container mt-5" style="max-width: 600px;">
+        <h3 class="text-warning mb-4">Search Ticket by ID</h3>
+        <form th:action="@{/search}" method="get" class="card bg-secondary p-4 mb-4">
+            <div class="input-group">
+                <input type="text" name="query" class="form-control" placeholder="Enter Ticket ID (e.g. TKT...)" required>
+                <button type="submit" class="btn btn-warning fw-bold">Search</button>
+            </div>
+            <a href="/dashboard" class="btn btn-light mt-3">Back to Dashboard</a>
+        </form>
+
+        <div th:if="${tickets != null}">
+            <div th:each="t : ${tickets}" class="card bg-success text-white p-3 mb-3">
+                <h5 th:text="'Ticket ID: ' + ${t.ticketId}">ID</h5>
+                <p class="mb-1" th:text="'Type: ' + ${t.ticketType} + ' | Adults: ' + ${t.noAdult} + ' | Children: ' + ${t.noChildren}">Details</p>
+                <p class="mb-1" th:text="'Total Price: ₹' + ${t.totalPrice}">Price</p>
+                <small th:text="'Date: ' + ${t.postingDate}">Date</small>
+            </div>
+            <div th:if="${tickets.empty}" class="alert alert-danger">No tickets found matching this ID.</div>
+        </div>
+    </div>
+</body>
+</html>

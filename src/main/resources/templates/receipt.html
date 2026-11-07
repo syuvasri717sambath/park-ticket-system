@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ticket Receipt - PTMS</title>
+    <style>
+        body { background: #1a1a1a; color: #fff; font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .receipt { background: #2a2a2a; padding: 30px; border-radius: 10px; width: 400px; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        h2 { color: #ffc107; text-align: center; }
+        .details { margin: 20px 0; font-size: 16px; line-height: 1.8; }
+        .btn-group { display: flex; justify-content: space-between; margin-top: 20px; }
+        .btn { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; text-decoration: none; text-align: center; }
+        .btn-print { background: #ffc107; color: #000; }
+        .btn-dash { background: #00bcd4; color: #000; }
+        @media print {
+            body { background: #fff; color: #000; }
+            .receipt { background: #fff; box-shadow: none; width: 100%; color: #000; }
+            .btn-group { display: none; }
+            h2 { color: #000; }
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt">
+        <h2>Park Ticket Receipt</h2>
+        <div class="details">
+            <p><strong>Ticket ID:</strong> <span th:text="${ticket.id}"></span></p>
+            <p><strong>Visitor Name:</strong> <span th:text="${ticket.visitorName}"></span></p>
+            <p><strong>Category:</strong> <span th:text="${ticket.ticketType}"></span></p>
+            <p><strong>No. of Adults:</strong> <span th:text="${ticket.noAdult}"></span></p>
+            <p><strong>No. of Children:</strong> <span th:text="${ticket.noChildren}"></span></p>
+            <hr style="border-color: #444;">
+            <p><h3>Total Amount: ₹<span th:text="${ticket.totalPrice}"></span></h3></p>
+        </div>
+        <div class="btn-group">
+            <button onclick="window.print()" class="btn btn-print">Print Receipt</button>
+            <a href="/dashboard" class="btn btn-dash">Dashboard</a>
+        </div>
+    </div>
+</body>
+</html>
